@@ -1,36 +1,38 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="UTF-8">
-<title>Lista Albums</title>
-<link th:href="@{style.css}" rel="stylesheet"/>
-<style type="text/css">
-	h1 {color:·5F9EA0; font-size:27px;}
-</style>
+	<meta charset="UTF-8">
+	<title>Lista Albums</title>
+	<link th:href="@{style.css}" rel="stylesheet"/>
 </head>
 <body>
 	<div th:replace="fragments/header :: header"></div>
 	<h2> Listado de álbums de mi collección</h2>
-	<table>
-		<tr>
-			<th>Id</th>
-			<th>Banda</th>
-			<th>Título</th>
-			<th>Formato</th>
-			<th>Otras opciones</th>
-		</tr>
-		<tr th:each="album : ${albums}">
-			<td th:text = "${album.id}"></td>
-			<td th:text = "${album.band}"></td>
-			<td th:text = "${album.title}"></td>
-			<td th:text = "${album.format}"></td>
-			<td class="actions">
-				<a th:href="@{/albums/edit/{id}(id=${album.id})}" class="btn btn-primary">Editar</a>   						
-				<a th:href="@{/albums/delete/{id}(id=${album.id})}" class="btn btn-danger">Eliminar</a>   						
-			</td>
-		</tr>
-	</table>
-	<a th:href="@{albums/new}">Añadir</a>
+	<div class="content">
+		<table>
+			<tr>
+				<th>Id</th>
+				<th>Banda</th>
+				<th>Título</th>
+				<th>Formato</th>
+				<th>Compañía</th>
+				<th>Otras opciones</th>
+			</tr>
+			<tr th:each="album : ${albums}">
+				<td th:text="${album.id}"></td>
+				<td th:text="${album.band}"></td>
+				<td th:text="${album.title}"></td>
+				<td th:text="${album.format}"></td>
+				<td th:text="${album.collection.company}"></td>
+				<td class="actions">
+					<a th:href="@{/albums/edit/{id}(id=${album.id})}" class="btn btn-primary">Editar</a>   						
+					<a th:href="@{/albums/delete/{id}(id=${album.id})}" class="btn btn-danger">Eliminar</a>   						
+				</td>
+			</tr>
+		</table>
+		<a class="button" th:href="@{albums/new}">Añadir</a>
+		<a class="button" th:href="@{/albums/companies}">Listar por Compañía</a>
+	</div>
 	<div th:replace="fragments/footer ::footer"></div>
 </body>
 </html>

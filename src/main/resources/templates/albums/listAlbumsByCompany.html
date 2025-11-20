@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Álbumes por Compañía</title>
+    <link th:href="@{/style.css}" rel="stylesheet"/>
+</head>
+<body>
+	<div th:replace="fragments/header :: header"></div>
+	<div class="content">
+	    <h2>Filtrar álbumes por compañía</h2>
+		<form th:action="@{/albums/companies}" method="get">
+			<div class="form-group">
+			    <label for="company">Selecciona la compañía:</label>
+			    <select name="company" id="company" required>
+			        <option value="" disabled selected>  Elige una compañía  </option>
+			        <option th:each="c : ${companies}" 
+			                th:value="${c.company}" 
+			                th:text="${c.company}"></option>
+			    </select>
+			    <button type="submit">Buscar</button>
+		    </div>
+		</form>
+		
+		<!-- Mostrar tabla solo si se seleccionó compañía -->
+		<div th:if="${albums != null}">
+		    <h3>Álbumes de la compañía: <span th:text="${companyName}"></span></h3>
+		    <div class="content-table">
+			    <table>
+			        <thead>
+			            <tr>
+			                <th>Banda</th>
+			                <th>Título</th>
+			                <th>Formato</th>
+			            </tr>
+			        </thead>
+			        <tbody>
+			            <tr th:each="album : ${albums}">
+			                <td th:text="${album.band}"></td>
+			                <td th:text="${album.title}"></td>
+			                <td th:text="${album.format}"></td>
+			            </tr>
+			        </tbody>
+			    </table>
+		    </div>
+		</div>
+	</div>
+	<a class="button" th:href="@{/albums}">Volver al inicio</a>
+    <div th:replace="fragments/footer ::footer"></div>
+</body>
+</html>

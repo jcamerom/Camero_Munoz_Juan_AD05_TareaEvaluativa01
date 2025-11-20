@@ -1,8 +1,45 @@
 body {
-	background-color:#F0FFF0
+	background-color: black;
+	color: white;
+	font-family: monospace;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
 }
 
-h2 {
-	font-family: sans-serif;
-	text-transform: lowercase;
+.content {
+	flex: 1; 
+    min-height: 400px; 
+    padding: 20px; 
+    box-sizing: border-box;     
+}
+
+.button, .class-button {
+    display: inline-block; 
+    background-color: orange; 
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+.button:hover, .class-button:hover {
+    background-color: darkblue;
+}
+
+.form-group {
+	padding:20px;
+	font-size:20px;
+}
+
+.content-table {
+	display:flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
 }

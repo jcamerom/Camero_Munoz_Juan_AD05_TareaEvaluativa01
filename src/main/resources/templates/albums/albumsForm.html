@@ -3,32 +3,35 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Crear Album</title>
+    <link th:href="@{/style.css}" rel="stylesheet"/>
 </head>
 <body>
-<div th:replace="fragments/header :: header"></div>
-
-<form method="post" action="#"th:action="@{/albums/new/submit}" th:object="${album}">
-<h1>
-	<span th:text="${id} ? 'Editar' : 'Nuevo'"></span> álbum
-</h1>
-  <input type="hidden" th:field="*{id}" id="id"/>
-  <div class="form-group">
-	<label for="bandInput">Banda</label>
-	<input class="form-control" type="text"	placeholder="Introduce una banda" th:field="*{band}"></input>
-  </div>				
-   <div class="form-group">
-    <label for="titleInput">Título</label>
-    <input class="form-control" type="text" placeholder="Introduce el título" th:field="*{title}">
-  </div>
-    <div class="form-group">
-    <label for="formatInput">Formato</label>
-    <input class="form-control" type="text" placeholder="Formato" th:field="*{format}">
-  </div>
-
-  <button type="submit" class="btn btn-primary">Guardar</button>
-</form>
-
-<div th:replace="fragments/footer :: footer"></div>
-<br/>  
+	<div th:replace="fragments/header :: header"></div>
+	<div class="content">
+		<form method="post" action="#"th:action="@{/albums/new/submit}" th:object="${album}">
+			<h1>
+				<span th:text="${id} ? 'Editar' : 'Nuevo'"></span> álbum
+			</h1>
+			<input type="hidden" th:field="*{id}" id="id"/>
+			<div class="form-group">
+				<label for="bandInput">Banda</label>
+				<input class="form-control" type="text"	placeholder="Introduce una banda" th:field="*{band}"></input>
+			</div>				
+			<div class="form-group">
+			    <label for="titleInput">Título</label>
+			    <input class="form-control" type="text" placeholder="Introduce el título" th:field="*{title}">
+			</div>
+			<div class="form-group">
+			    <label for="formatInput">Formato</label>
+			    <input class="form-control" type="text" placeholder="LP/CD/MP3" th:field="*{format}">
+			</div>
+			<div class="form-group">
+			    <label for="companyInput">Compañía</label>
+			    <input class="form-control" type="text" placeholder="Discográfica" th:field="*{collection.company}">
+			</div>
+			<button class="class-button" type="submit">Guardar</button>
+		</form>
+	</div> 
+	<div th:replace="fragments/footer :: footer"></div> 
 </body>
 </html>
