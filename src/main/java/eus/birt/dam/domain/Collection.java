@@ -3,9 +3,9 @@ package eus.birt.dam.domain;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,8 +22,7 @@ public class Collection extends BaseEntity {
 	@Column
 	private String company;
 	
-	@OneToMany
-	@JoinColumn (name="collection_id")
+	@OneToMany(mappedBy = "collection", cascade = CascadeType.REMOVE, orphanRemoval = false)
 	List<Album> albums = new ArrayList<>();
 
 	public Collection(String company) {

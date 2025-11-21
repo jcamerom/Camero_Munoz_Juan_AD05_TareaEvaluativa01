@@ -9,6 +9,7 @@
 	<div th:replace="fragments/header :: header"></div>
 	<div class="content">
 	    <h2>Filtrar álbumes por compañía</h2>
+	    <h3>(Cuando selecciones compañía podrás también eliminarla)</h3>
 		<form th:action="@{/albums/companies}" method="get">
 			<div class="form-group">
 			    <label for="company">Selecciona la compañía:</label>
@@ -18,7 +19,15 @@
 			                th:value="${c.company}" 
 			                th:text="${c.company}"></option>
 			    </select>
-			    <button type="submit">Buscar</button>
+			    <button class="class-button" type="submit">Buscar</button>
+			    <button th:if="${company != null and company != ''}"
+			            type="submit"
+			            formaction="/albums/deleteCompany"
+			            formmethod="post"
+			            class="class-button"
+			            onclick="return confirm('¿Eliminar la compañía y TODOS sus discos?');">
+			        Eliminar compañía
+			    </button>
 		    </div>
 		</form>
 		

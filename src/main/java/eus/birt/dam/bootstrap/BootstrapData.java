@@ -24,7 +24,7 @@ public class BootstrapData implements CommandLineRunner {
 	public void run (String... arg0) throws Exception {
 		
 		Album album1 = new Album("Wilco", "Yankee Hotel Foxtrot", "LP");
-		Collection collection1 = new Collection("Nonsuch Records");
+		Collection collection1 = new Collection("Nonesuch Records");
 		
 		album1.setCollection(collection1);
 		collection1.getAlbums();
